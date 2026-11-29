@@ -24,7 +24,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
       <div class="hero-copy">
         <p class="eyebrow">{t('home.title')}</p>
         <h1>{t('home.tagline')}</h1>
-        <p class="lead">{t('home.intro1')}</p>
+        <p class="lead">{t('site.mission')} {t('site.missionDetail')}</p>
         <div class="actions">
           <a class="btn btn-primary" href={site.catalog} rel="noopener">{t('home.browse')} <Icon name="arrow-right" /></a>
           <a class="btn btn-ghost" href={localizePath('/blog/', locale)}>{t('home.readBlog')}</a>
