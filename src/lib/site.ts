@@ -10,7 +10,7 @@ export const site = {
     { id: 'github', href: 'https://github.com/orgs/appfair', color: 'currentColor', me: true },
     { id: 'mastodon', href: 'https://fosstodon.org/@appfair', color: '#6364FF', me: true },
     { id: 'bluesky', href: 'https://bsky.app/profile/appfair.bsky.social', color: '#1185FE', me: true },
-    { id: 'discord', href: 'https://discord.com/invite/KkmhEQTmgh', color: '#5865F2', me: true },
+    { id: 'patreon', href: 'https://www.patreon.com/c/appfair', color: 'currentColor', me: true },
     { id: 'reddit', href: 'https://www.reddit.com/r/appfair/', color: '#FF4500', me: true },
     { id: 'linkedin', href: 'https://www.linkedin.com/company/appfair/', color: '#0A66C2', me: true },
     { id: 'twitter', href: 'https://x.com/@TheAppFair', color: '#1DA1F2', me: true },
