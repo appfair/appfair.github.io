@@ -197,6 +197,9 @@ code, pre, kbd { font-family: var(--mono); }
 .store-badge { display: inline-flex; align-items: center; }
 .store-badge img { height: 44px; width: auto; border-radius: 7px; transition: transform 0.15s ease; }
 .store-badge:hover img { transform: translateY(-1px); }
+/* F-Droid's badge file is 646x250 with the artwork in the middle 564x168. Scale the image until the
+   artwork is as tall as the other badges, then pull the transparent margin back in. */
+.store-badge-padded img { height: calc(44px * 250 / 168); margin: calc(44px * -41 / 168); border-radius: 0; }
 
 /* ---- blog lists ---- */
 .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }

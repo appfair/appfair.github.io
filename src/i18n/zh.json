@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "每个版本在进入目录前都会提交给 App Fair 进行审查和批准，随后由 App Fair 发布到 App Store 和 Google Play。",
-      "app-store": "在 App Store 下载",
-      "play-store": "在 Google Play 获取"
+      "body": "每个版本在进入目录前都会提交给 App Fair 进行审查和批准，随后由 App Fair 发布到 App Store 和 Google Play。Android 版本也可通过 App Fair 的 F-Droid 仓库获取。",
+      "app-store": "App Store 下载",
+      "play-store": "去 Google Play 商店下载",
+      "fdroid": "下载应用，请到 F-Droid"
     },
     "cornerstones": {
       "eyebrow": "四大基石",
@@ -309,6 +310,7 @@
     "overview": "概述",
     "gettingStarted": "入门指南",
     "releases": "发布与更新",
+    "channels": "分发渠道",
     "inclusion": "收录标准",
     "troubleshooting": "故障排查",
     "faq": "常见问题",

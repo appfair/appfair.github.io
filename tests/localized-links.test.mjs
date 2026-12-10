@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { localizePageLink } from '../src/lib/localized-links.mjs';
 import { localizeHtmlLinks } from '../src/lib/localize-html.mjs';
 import { LOCALE_CODES } from '../src/i18n/locales.mjs';
@@ -49,6 +49,15 @@ test('every chrome translation and its placeholders are present in each locale',
       assert.equal(typeof translated[key], 'string', `${locale}: ${key}`);
       assert.ok(translated[key].length, `${locale}: ${key}`);
       assert.deepEqual(placeholders(translated[key]), placeholders(english[key]), `${locale}: ${key}`);
+    }
+  }
+});
+
+test('every locale has the three store badges the homepage shows', () => {
+  for (const locale of LOCALE_CODES) {
+    for (const store of ['app-store', 'play-store', 'fdroid']) {
+      assert.ok(existsSync(new URL(`../public/assets/badges/${locale}/${store}.svg`, import.meta.url)), `${locale}/${store}.svg`);
+      assert.ok(JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8')).home.stores[store], `${locale} home.stores.${store}`);
     }
   }
 });

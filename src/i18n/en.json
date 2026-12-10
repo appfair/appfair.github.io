@@ -141,9 +141,10 @@
     "support": "Support the project",
     "stores": {
       "heading": "Install from the store you already use",
-      "body": "The App Fair reviews each release before publishing it to the App Store and Google Play.",
+      "body": "The App Fair reviews each release before publishing it to the App Store and Google Play. Android releases are also offered through the App Fair’s F-Droid repository.",
       "app-store": "Download on the App Store",
-      "play-store": "Get it on Google Play"
+      "play-store": "Get it on Google Play",
+      "fdroid": "Get it on F-Droid"
     },
     "features": {
       "eyebrow": "App rules",
@@ -317,6 +318,7 @@
     "overview": "Overview",
     "gettingStarted": "Getting started",
     "releases": "Releases & updates",
+    "channels": "Distribution channels",
     "inclusion": "Inclusion criteria",
     "troubleshooting": "Troubleshooting",
     "faq": "FAQ",

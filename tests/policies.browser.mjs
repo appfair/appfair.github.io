@@ -8,7 +8,7 @@ try {
   const page = await browser.newPage({viewport: {width: 1280, height: 900}});
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  const routes = ['/app-rules/', '/docs/', '/docs/inclusion-criteria/', '/docs/getting-started/', '/docs/releases/', '/docs/troubleshooting/', '/docs/faq/'];
+  const routes = ['/app-rules/', '/docs/', '/docs/inclusion-criteria/', '/docs/getting-started/', '/docs/releases/', '/docs/distribution-channels/','/docs/troubleshooting/', '/docs/faq/'];
   const links = new Set();
   for (const route of routes) {
     const response = await page.goto(base + route);

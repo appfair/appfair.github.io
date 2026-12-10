@@ -18,8 +18,11 @@ export const site = {
     { id: 'rss', href: '/blog/rss.xml', color: '#F26522' },
   ],
   stores: [
-    { id: 'app-store', badge: '/assets/badges/apple-app-store.svg', href: 'https://apps.apple.com/developer/the-app-fair-project-inc/id1638877580' },
-    { id: 'play-store', badge: '/assets/badges/google-play-store.svg', href: 'https://play.google.com/store/apps/developer?id=The+App+Fair+Project' },
+    // Each store's badge is public/assets/badges/<locale>/<id>.svg, the store's own artwork for that
+    // language. `padded` marks artwork that carries a transparent margin, which the stylesheet trims.
+    { id: 'app-store', href: 'https://apps.apple.com/developer/the-app-fair-project-inc/id1638877580' },
+    { id: 'play-store', href: 'https://play.google.com/store/apps/developer?id=The+App+Fair+Project' },
+    { id: 'fdroid', href: 'https://appfair.cloud/fdroid/repo', padded: true },
   ],
 };
 

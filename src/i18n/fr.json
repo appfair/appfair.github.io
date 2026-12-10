@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "Chaque version est soumise à l'App Fair pour examen et approbation avant d'entrer dans le catalogue, puis l'App Fair la publie sur l'App Store et Google Play.",
+      "body": "Chaque version est soumise à l'App Fair pour examen et approbation avant d'entrer dans le catalogue, puis l'App Fair la publie sur l'App Store et Google Play. Les versions Android sont également proposées dans le dépôt F-Droid de l'App Fair.",
       "app-store": "Télécharger dans l'App Store",
-      "play-store": "Disponible sur Google Play"
+      "play-store": "Disponible sur Google Play",
+      "fdroid": "Disponible sur F-Droid"
     },
     "cornerstones": {
       "eyebrow": "Les quatre piliers",
@@ -309,6 +310,7 @@
     "overview": "Vue d’ensemble",
     "gettingStarted": "Premiers pas",
     "releases": "Versions et mises à jour",
+    "channels": "Canaux de distribution",
     "inclusion": "Critères d’inclusion",
     "troubleshooting": "Dépannage",
     "faq": "Questions fréquentes",

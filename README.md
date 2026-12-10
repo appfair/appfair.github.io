@@ -96,6 +96,21 @@ a search for third-party requests. Set `SITE_URL` to the preview origin.
 The App Fair Project © 2026 by <a href="https://appfair.org">the App Fair</a> is licensed under
 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
 
+The store badges in `public/assets/badges/<locale>/` are each store's own artwork, unmodified, in the
+language of that locale:
+
+| File | Source |
+| --- | --- |
+| `app-store.svg` | [Apple Marketing Tools](https://toolbox.marketingtools.apple.com/) |
+| `play-store.svg` | [Google Partner Marketing Hub](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/) |
+| `fdroid.svg` | [F-Droid badges](https://f-droid.org/docs/Badges/), by Andrew Nayenko, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+`pt` holds the Brazilian Portuguese badges and `zh` the Simplified Chinese ones, matching the tags in
+`src/i18n/locales.mjs`. A new locale needs its own folder with all three files; `npm test` checks for
+them. When a badge's wording changes, update `home.stores` in that locale's table to match, since it
+is the link's accessible name. `apple-app-store.svg` and `google-play-store.svg` beside the folders are
+not used by the site. App READMEs link to them, so they stay.
+
 ## Developer documentation
 
 `src/content/pages/docs/` supplies `/docs/`, linked as **Developers** in the header. MDX pages

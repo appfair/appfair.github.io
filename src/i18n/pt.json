@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "Cada versão é enviada ao App Fair para revisão e aprovação antes de entrar no catálogo, e então o App Fair a publica na App Store e no Google Play.",
+      "body": "Cada versão é enviada ao App Fair para revisão e aprovação antes de entrar no catálogo, e então o App Fair a publica na App Store e no Google Play. As versões para Android também estão disponíveis no repositório F-Droid do App Fair.",
       "app-store": "Baixar na App Store",
-      "play-store": "Disponível no Google Play"
+      "play-store": "Disponível no Google Play",
+      "fdroid": "Disponível no F-Droid"
     },
     "cornerstones": {
       "eyebrow": "Os quatro pilares",
@@ -309,6 +310,7 @@
     "overview": "Visão geral",
     "gettingStarted": "Primeiros passos",
     "releases": "Versões e atualizações",
+    "channels": "Canais de distribuição",
     "inclusion": "Critérios de inclusão",
     "troubleshooting": "Solução de problemas",
     "faq": "Perguntas frequentes",

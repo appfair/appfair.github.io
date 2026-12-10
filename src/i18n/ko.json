@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "모든 릴리스는 카탈로그에 등록되기 전에 App Fair에 제출되어 검토와 승인을 거치며, 이후 App Fair가 App Store와 Google Play에 게시합니다.",
-      "app-store": "App Store에서 다운로드",
-      "play-store": "Google Play에서 다운로드"
+      "body": "모든 릴리스는 카탈로그에 등록되기 전에 App Fair에 제출되어 검토와 승인을 거치며, 이후 App Fair가 App Store와 Google Play에 게시합니다. Android 릴리스는 App Fair의 F-Droid 저장소에서도 받을 수 있습니다.",
+      "app-store": "App Store에서 다운로드 하기",
+      "play-store": "Google Play에서 다운로드",
+      "fdroid": "F-Droid에서 다운로드"
     },
     "cornerstones": {
       "eyebrow": "네 가지 기본 원칙",
@@ -309,6 +310,7 @@
     "overview": "개요",
     "gettingStarted": "시작하기",
     "releases": "출시 및 업데이트",
+    "channels": "배포 채널",
     "inclusion": "등록 기준",
     "troubleshooting": "문제 해결",
     "faq": "자주 묻는 질문",

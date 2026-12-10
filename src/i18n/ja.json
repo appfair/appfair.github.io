@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "各リリースはカタログに登録される前にApp Fairに提出され、審査と承認を経てから、App FairがApp StoreとGoogle Playに公開します。",
+      "body": "各リリースはカタログに登録される前にApp Fairに提出され、審査と承認を経てから、App FairがApp StoreとGoogle Playに公開します。Android版はApp FairのF-Droidリポジトリからも入手できます。",
       "app-store": "App Storeからダウンロード",
-      "play-store": "Google Playで手に入れよう"
+      "play-store": "Google Playで手に入れよう",
+      "fdroid": "F-Droidで手に入れよう"
     },
     "cornerstones": {
       "eyebrow": "4つの基本要素",
@@ -309,6 +310,7 @@
     "overview": "概要",
     "gettingStarted": "はじめに",
     "releases": "リリースと更新",
+    "channels": "配布チャネル",
     "inclusion": "掲載基準",
     "troubleshooting": "トラブルシューティング",
     "faq": "よくある質問",

@@ -203,9 +203,10 @@
       }
     },
     "stores": {
-      "body": "Jede Version wird beim App Fair zur Prüfung und Freigabe eingereicht, bevor sie in den Katalog aufgenommen wird; anschließend veröffentlicht das App Fair sie im App Store und bei Google Play.",
+      "body": "Jede Version wird beim App Fair zur Prüfung und Freigabe eingereicht, bevor sie in den Katalog aufgenommen wird; anschließend veröffentlicht das App Fair sie im App Store und bei Google Play. Android-Versionen sind außerdem über das F-Droid-Repository des App Fair erhältlich.",
       "app-store": "Laden im App Store",
-      "play-store": "Jetzt bei Google Play"
+      "play-store": "Jetzt bei Google Play",
+      "fdroid": "Jetzt bei F-Droid"
     },
     "cornerstones": {
       "eyebrow": "Die vier Grundpfeiler",
@@ -309,6 +310,7 @@
     "overview": "Übersicht",
     "gettingStarted": "Erste Schritte",
     "releases": "Versionen und Updates",
+    "channels": "Vertriebskanäle",
     "inclusion": "Aufnahmekriterien",
     "troubleshooting": "Fehlerbehebung",
     "faq": "Häufige Fragen",

@@ -3,6 +3,7 @@ export const developerPages = [
   ['/docs/', 'docs.overview'],
   ['/docs/getting-started/', 'docs.gettingStarted'],
   ['/docs/releases/', 'docs.releases'],
+  ['/docs/distribution-channels/', 'docs.channels'],
   ['/docs/inclusion-criteria/', 'docs.inclusion'],
   ['/docs/troubleshooting/', 'docs.troubleshooting'],
   ['/docs/faq/', 'docs.faq'],
