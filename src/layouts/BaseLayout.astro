@@ -4,7 +4,8 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import DesignPicker from '../components/DesignPicker.astro';
-import { site, design } from '../lib/site';
+import { site, design, designOptions, showDesignPicker } from '../lib/site';
+import { standardArtwork, cyanotypeArtwork } from '../lib/design-artwork';
 import { getPageRoutes } from '../lib/page-routes';
 import { useTranslations, langOf, resolveLocale, stripLocale, localizePath, LOCALES, DEFAULT_LOCALE } from '../i18n';
 
@@ -24,9 +25,7 @@ const fullTitle = title ? `${title} — ${t('site.short')}` : `${t('site.name')}
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL(ogImage ?? '/assets/social-header.png', site.url).href;
 const base = stripLocale(Astro.url.pathname);
-// The chosen design lives in src/lib/site.ts. The picker (and the localStorage / ?style= override it
-// relies on) only exists in development builds; a deployed page always renders exactly the default.
-const showPicker = import.meta.env.DEV;
+const artwork = design.style === 'cyanotype' ? cyanotypeArtwork : standardArtwork;
 const pageRoutes = [...await getPageRoutes()];
 ---
 <!doctype html>
@@ -47,14 +46,13 @@ const pageRoutes = [...await getPageRoutes()];
         } catch (e) { root.dataset.theme = 'dark'; }
       })();
     </script>
-    {showPicker && (
-      <script is:inline>
-        // Development only: the design picker's stored / URL-selected style and layout, applied before paint.
+    {showDesignPicker && (
+      <script is:inline define:vars={designOptions}>
+        // Local preview: the design picker's stored / URL-selected style and layout, applied before paint.
         (() => {
           const root = document.documentElement;
           try {
             const q = new URLSearchParams(location.search);
-            const styles = ['midnight', 'fairground', 'editorial', 'civic'], layouts = ['split', 'classic', 'bold'], visuals = ['catalog', 'stacked', 'duo', 'emblem'];
             let d = {};
             try { d = JSON.parse(localStorage.getItem('appfair-design') || '{}') || {}; } catch (e) {}
             const s = styles.includes(q.get('style')) ? q.get('style') : (styles.includes(d.style) ? d.style : root.dataset.style);
@@ -73,9 +71,14 @@ const pageRoutes = [...await getPageRoutes()];
     )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/assets/icons/appfair-icon.svg" />
-    <link rel="icon" type="image/png" href="/appfair-icon.png" />
-    <link rel="apple-touch-icon" href="/appfair-icon.png" />
+    {([
+      ['icon', 'image/png', 'touchIcon'],
+      ['icon', 'image/svg+xml', 'icon'],
+      ['apple-touch-icon', 'image/png', 'touchIcon'],
+    ] as const).map(([rel, type, key]) => (
+      <link rel={rel} type={type} href={artwork[key]} data-standard-icon={showDesignPicker ? standardArtwork[key] : undefined}
+        data-cyanotype-icon={showDesignPicker ? cyanotypeArtwork[key] : undefined} />
+    ))}
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={l.lang} href={new URL(localizePath(base, l.code), site.url).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(base, site.url).href} />
@@ -99,7 +102,7 @@ const pageRoutes = [...await getPageRoutes()];
       '@type': 'Organization',
       name: 'The App Fair Project',
       url: site.url,
-      logo: `${site.url}/assets/icons/appfair-icon.svg`,
+      logo: new URL(artwork.logo, site.url).href,
       email: site.email,
       sameAs: site.social.filter((s) => s.me).map((s) => s.href),
     })} />
@@ -109,7 +112,7 @@ const pageRoutes = [...await getPageRoutes()];
   <body data-page-locale={locale} data-site-url={site.url} data-page-routes={JSON.stringify(pageRoutes)}>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>
     <Nav active={active} />
-    {showPicker && <DesignPicker />}
+    {showDesignPicker && <DesignPicker />}
     <main id="main" data-pagefind-body={searchable ? '' : undefined} data-pagefind-ignore={searchable ? undefined : ''}>
       <slot />
     </main>

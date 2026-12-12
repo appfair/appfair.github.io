@@ -100,6 +100,66 @@
     "developers": "Entwickler"
   },
   "theme": {
+    "picker": {
+      "title": "Gestaltung",
+      "note": "Vergleiche die Designs auf diesem Gerät. Die Website verwendet normalerweise das Design Jahrmarkt.",
+      "style": "Stil",
+      "visual": "Grafik",
+      "layout": "Layout",
+      "copy": "Link zu dieser Kombination kopieren",
+      "copied": "Link kopiert",
+      "next": "Nächste Kombination",
+      "options": {
+        "midnight": {
+          "name": "Mitternacht",
+          "detail": "Indigo und Himmelblau auf durchscheinenden Flächen."
+        },
+        "fairground": {
+          "name": "Jahrmarkt",
+          "detail": "Leuchtendes App-Fair-Blau mit Systemschrift."
+        },
+        "cyanotype": {
+          "name": "Cyanotypie",
+          "detail": "Ein cremefarbenes Rad, preußischblaue Tinte und feine Konstruktionslinien."
+        },
+        "editorial": {
+          "name": "Redaktionell",
+          "detail": "Serifenüberschriften auf warmem Papier."
+        },
+        "civic": {
+          "name": "Sachlich",
+          "detail": "Petrolfarbene Akzente und eckige Flächen."
+        },
+        "split": {
+          "name": "Abwechselnd",
+          "detail": "Zentrierter Einstieg und abwechselnde Abschnitte."
+        },
+        "classic": {
+          "name": "Klassisch",
+          "detail": "Zentrierte Überschriften und Abschnitte untereinander."
+        },
+        "bold": {
+          "name": "Markant",
+          "detail": "Große Überschriften und eine schwebende Navigationsleiste."
+        },
+        "catalog": {
+          "name": "Katalog",
+          "detail": "Ein Smartphone zeigt den Katalog."
+        },
+        "stacked": {
+          "name": "Spalte",
+          "detail": "Ein Smartphone neben einer Spalte mit Beschriftungen."
+        },
+        "duo": {
+          "name": "Duo",
+          "detail": "Zwei überlappende Smartphones."
+        },
+        "emblem": {
+          "name": "Emblem",
+          "detail": "Das Rad mit vier Beschriftungen."
+        }
+      }
+    },
     "light": "Hell",
     "system": "System",
     "dark": "Dunkel"

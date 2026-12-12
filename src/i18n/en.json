@@ -101,6 +101,66 @@
     "skip": "Skip to content"
   },
   "theme": {
+    "picker": {
+      "title": "Design",
+      "note": "Compare designs on this device. The site normally uses Fairground.",
+      "style": "Style",
+      "visual": "Graphic",
+      "layout": "Layout",
+      "copy": "Copy link to this combination",
+      "copied": "Link copied",
+      "next": "Next combination",
+      "options": {
+        "midnight": {
+          "name": "Midnight",
+          "detail": "Indigo and sky blue on glassy surfaces."
+        },
+        "fairground": {
+          "name": "Fairground",
+          "detail": "The App Fair’s bright blue with system type."
+        },
+        "cyanotype": {
+          "name": "Cyanotype",
+          "detail": "A cream wheel, Prussian blue ink and fine drafting lines."
+        },
+        "editorial": {
+          "name": "Editorial",
+          "detail": "Serif headings on warm paper."
+        },
+        "civic": {
+          "name": "Civic",
+          "detail": "Teal accents and squared corners."
+        },
+        "split": {
+          "name": "Split",
+          "detail": "Centered introduction and alternating sections."
+        },
+        "classic": {
+          "name": "Classic",
+          "detail": "Centered headings and stacked sections."
+        },
+        "bold": {
+          "name": "Bold",
+          "detail": "Oversized headings and a floating navigation bar."
+        },
+        "catalog": {
+          "name": "Catalog",
+          "detail": "One phone displaying the catalog."
+        },
+        "stacked": {
+          "name": "Stacked",
+          "detail": "A phone beside a column of labels."
+        },
+        "duo": {
+          "name": "Duo",
+          "detail": "Two overlapping phones."
+        },
+        "emblem": {
+          "name": "Emblem",
+          "detail": "The wheel framed by four labels."
+        }
+      }
+    },
     "light": "Light",
     "system": "System",
     "dark": "Dark"

@@ -7,7 +7,7 @@ description: Where App Fair apps can be installed (the Apple App Store, Google P
 
 | Channel | Devices | Where the apps are |
 | --- | --- | --- |
-| Apple App Store | iPhone and iPad | [The App Fair on the App Store](https://apps.apple.com/developer/the-app-fair-project-inc/id1638877580) |
+| Apple App Store | iPhone and iPad | [The App Fair on the App Store](https://apps.apple.com/developer/id1638877580) |
 | Google Play | Android | [The App Fair on Google Play](https://play.google.com/store/apps/developer?id=The+App+Fair+Project) |
 | F-Droid | Android, including phones without Google Play | `https://appfair.cloud/fdroid/repo` |
 

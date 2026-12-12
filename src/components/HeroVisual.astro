@@ -9,11 +9,11 @@
 // design picker via <html data-visual>.
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { design, designOptions } from '../lib/site';
+import { design, designOptions, showDesignPicker } from '../lib/site';
 import { useTranslations } from '../i18n';
 
 const { t } = useTranslations(Astro.currentLocale);
-const variants = import.meta.env.DEV ? designOptions.visuals.map((v) => v.id) : [design.visual];
+const variants = showDesignPicker ? designOptions.visuals : [design.visual];
 
 const tags = [
   { key: 'free', icon: 'redeem' },

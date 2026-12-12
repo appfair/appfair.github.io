@@ -246,3 +246,51 @@
 :root[data-style='civic'] .feature-card .feature-icon { border-radius: 4px; }
 :root[data-style='civic'] .step-num { border-radius: 4px; }
 :root[data-style='civic'] .cornerstone { border-top-width: 4px; }
+
+/* Cyanotype — the cream wheel and Prussian-blue ground of the photographic print. */
+:root[data-style='cyanotype'] {
+  --bg: #102d46; --bg-2: #0d263d;
+  --surface: #153953; --surface-2: #1c4864;
+  --border: #56788c; --border-soft: #32576d;
+  --text: #edf2e9; --muted: #ccdbd9; --faint: #a4bec7;
+  --brand: #a9dce9; --brand-strong: #e2f4ee; --eyebrow: #9fd4df;
+  --accent: #d6e5d9; --accent-ink: #154a76; --accent-2: #8acae0;
+  --tone-blue: #a4d7e9; --tone-red: #d6c6be; --tone-amber: #dedac0;
+  --tone-green: #bedccf; --tone-teal: #9ed2ce; --tone-purple: #b7c8e3;
+  --tone-mix: 6%; --radius: 5px; --radius-lg: 9px; --btn-radius: 5px;
+  --h-weight: 650; --h-tracking: -0.035em;
+  --hover: rgb(173 216 226 / 7%); --hover-strong: rgb(173 216 226 / 13%);
+  --shadow: 0 8px 20px -14px #061c2c;
+  --rule-ink: rgb(159 207 217 / 13%);
+  color-scheme: dark;
+}
+:root[data-style='cyanotype'][data-theme='light'] {
+  --bg: #f4f6ef; --bg-2: #e8efea;
+  --surface: #fbfcf6; --surface-2: #e2ece7;
+  --border: #91aaae; --border-soft: #bececa;
+  --text: #13374e; --muted: #345569; --faint: #4f6872;
+  --brand: #154a76; --brand-strong: #0b3556; --eyebrow: #245d78;
+  --accent: #154a76; --accent-ink: #f4f6ef; --accent-2: #417a92;
+  --tone-blue: #245e80; --tone-red: #785149; --tone-amber: #716242;
+  --tone-green: #396953; --tone-teal: #336b70; --tone-purple: #536387;
+  --hover: rgb(21 74 118 / 5%); --hover-strong: rgb(21 74 118 / 10%);
+  --shadow: 0 8px 20px -14px #5c777e;
+  --rule-ink: rgb(25 79 99 / 11%);
+  color-scheme: light;
+}
+:root[data-style='cyanotype'] .hero-bg {
+  background-image: linear-gradient(to right, var(--rule-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-ink) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+}
+:root[data-style='cyanotype'] .hero .hero-bg::before,
+:root[data-style='cyanotype'] .hero .hero-bg::after { content: none; }
+:root[data-style='cyanotype'] .cyanotype-emblem {
+  width: clamp(76px, 8vw, 104px); height: auto; margin: 0 auto 18px;
+  border-radius: 4px;
+}
+:root[data-style='cyanotype'][data-layout='bold'] .cyanotype-emblem { margin-inline-start: 0; }
+:root[data-style='cyanotype'] .eyebrow { font-family: var(--mono); letter-spacing: .12em; }
+:root[data-style='cyanotype'] .feature-card { background: var(--surface); }
+:root[data-style='cyanotype'] .btn-primary { box-shadow: none; }

@@ -20,7 +20,7 @@ export const site = {
   stores: [
     // Each store's badge is public/assets/badges/<locale>/<id>.svg, the store's own artwork for that
     // language. `padded` marks artwork that carries a transparent margin, which the stylesheet trims.
-    { id: 'app-store', href: 'https://apps.apple.com/developer/the-app-fair-project-inc/id1638877580' },
+    { id: 'app-store', href: 'https://apps.apple.com/developer/id1638877580' },
     { id: 'play-store', href: 'https://play.google.com/store/apps/developer?id=The+App+Fair+Project' },
     { id: 'fdroid', href: 'https://appfair.cloud/fdroid/repo', padded: true },
   ],
@@ -29,23 +29,11 @@ export const site = {
 /** The site's design. BaseLayout puts style/layout on <html>; HeroVisual renders the chosen graphic. */
 export const design = { style: 'fairground', layout: 'split', visual: 'catalog' };
 
-/** Option sets for the development-only design picker (DesignPicker.astro). */
+/** Development and locally built comparison copies can switch design without deploying it. */
+export const showDesignPicker = import.meta.env.DEV || process.env.APPFAIR_DESIGN_PICKER === '1';
+
 export const designOptions = {
-  styles: [
-    { id: 'midnight', label: 'Midnight', blurb: 'Dark-first, indigo→sky gradient accents, glassy surfaces.' },
-    { id: 'fairground', label: 'Fairground (default)', blurb: 'Brand blue, clean system sans.' },
-    { id: 'editorial', label: 'Editorial', blurb: 'Serif display type on warm paper. Advocacy-journal feel.' },
-    { id: 'civic', label: 'Civic', blurb: 'Teal accent, high contrast, squared corners. Institutional.' },
-  ],
-  layouts: [
-    { id: 'split', label: 'Split (default)', blurb: 'Two-column hero with a catalog mock-up; alternating sections.' },
-    { id: 'classic', label: 'Classic', blurb: 'Centered hero, three-column cards, stacked sections.' },
-    { id: 'bold', label: 'Bold', blurb: 'Full-bleed oversized hero, floating pill nav, bento grid.' },
-  ],
-  visuals: [
-    { id: 'catalog', label: 'Catalog (default)', blurb: 'One phone showing the catalog, the four tags pinned around it.' },
-    { id: 'stacked', label: 'Stacked', blurb: 'Phone on the left, the four tags in a tidy column beside it.' },
-    { id: 'duo', label: 'Duo', blurb: 'Two overlapping phones (iPhone and Android), tags in a row below.' },
-    { id: 'emblem', label: 'Emblem', blurb: 'No phone: the App Fair mark in a glow, tags at the four corners.' },
-  ],
+  styles: ['midnight', 'fairground', 'cyanotype', 'editorial', 'civic'],
+  layouts: ['split', 'classic', 'bold'],
+  visuals: ['catalog', 'stacked', 'duo', 'emblem'],
 };

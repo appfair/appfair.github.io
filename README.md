@@ -63,17 +63,22 @@ an unprefixed link. Search results and interactive guide links use the same URL 
 Run `npm test` for URL and translation coverage, and `tests/localization.browser.mjs` against a
 production preview to check navigation, search and layouts with and without JavaScript.
 
-## Design picker (development only)
+## Design picker and local previews
 
 The site's design is **Fairground** (style) + **Split** (layout), set as `design`
 in `src/lib/site.ts`. In `npm run dev` a **Design** button in the bottom-right corner switches between the
-alternative styles and layouts that were built for comparison. The homepage hero is text-only;
+alternative styles and layouts that were built for comparison. The default homepage hero is text-only;
 the retained graphic options have no effect. It sets `data-style` /
 `data-layout` / `data-visual` on `<html>`, remembers the choice in `localStorage`, and honours
-`?style=…&layout=…&visual=…&theme=…` in the URL. Production builds (`npm run build`, and so the deployed
-site) render neither the picker nor its bootstrap script, so they always show the default.
+`?style=…&layout=…&visual=…&theme=…` in the URL. Use `?style=cyanotype` to preview the cream wheel, Prussian-blue palette and static tab icon.
+The Cyanotype style also places the animated wheel above the homepage title. The usual production
+build uses the configured design. To include the picker in a local static build, run
+`APPFAIR_DESIGN_PICKER=1 npm run build`, then `npm run preview`.
 
-To retire the alternatives: delete `src/components/DesignPicker.astro`, its two `showPicker` includes in
+The Cyanotype artwork and design-picker translations are © The App Fair Project.
+SPDX-License-Identifier: CC-BY-SA-4.0.
+
+To retire the alternatives: delete `src/components/DesignPicker.astro`, its `showDesignPicker` includes in
 `BaseLayout.astro`, `designOptions` in `src/lib/site.ts`, the non-default variants in `HeroVisual.astro`,
 and the unused blocks in `themes.css` and `layouts.css`.
 

@@ -100,6 +100,66 @@
     "developers": "Desarrolladores"
   },
   "theme": {
+    "picker": {
+      "title": "Diseño",
+      "note": "Compara los diseños en este dispositivo. El sitio suele usar el estilo Feria.",
+      "style": "Estilo",
+      "visual": "Ilustración",
+      "layout": "Distribución",
+      "copy": "Copiar enlace a esta combinación",
+      "copied": "Enlace copiado",
+      "next": "Siguiente combinación",
+      "options": {
+        "midnight": {
+          "name": "Medianoche",
+          "detail": "Índigo y azul celeste sobre superficies translúcidas."
+        },
+        "fairground": {
+          "name": "Feria",
+          "detail": "El azul vivo de App Fair y la tipografía del sistema."
+        },
+        "cyanotype": {
+          "name": "Cianotipia",
+          "detail": "Una rueda de color crema, tinta azul de Prusia y líneas finas de dibujo técnico."
+        },
+        "editorial": {
+          "name": "Editorial",
+          "detail": "Títulos con serifa sobre un fondo de papel cálido."
+        },
+        "civic": {
+          "name": "Cívico",
+          "detail": "Detalles verde azulado y esquinas rectas."
+        },
+        "split": {
+          "name": "Alternada",
+          "detail": "Introducción centrada y secciones alternadas."
+        },
+        "classic": {
+          "name": "Clásica",
+          "detail": "Títulos centrados y secciones apiladas."
+        },
+        "bold": {
+          "name": "Destacada",
+          "detail": "Títulos grandes y una barra de navegación flotante."
+        },
+        "catalog": {
+          "name": "Catálogo",
+          "detail": "Un teléfono que muestra el catálogo."
+        },
+        "stacked": {
+          "name": "Columna",
+          "detail": "Un teléfono junto a una columna de etiquetas."
+        },
+        "duo": {
+          "name": "Dúo",
+          "detail": "Dos teléfonos superpuestos."
+        },
+        "emblem": {
+          "name": "Emblema",
+          "detail": "La rueda rodeada de cuatro etiquetas."
+        }
+      }
+    },
     "light": "Claro",
     "system": "Sistema",
     "dark": "Oscuro"

@@ -100,6 +100,66 @@
     "developers": "开发者"
   },
   "theme": {
+    "picker": {
+      "title": "设计",
+      "note": "在此设备上比较各款设计。网站通常使用“游乐场”风格。",
+      "style": "风格",
+      "visual": "图形",
+      "layout": "布局",
+      "copy": "复制此组合的链接",
+      "copied": "链接已复制",
+      "next": "下一种组合",
+      "options": {
+        "midnight": {
+          "name": "午夜",
+          "detail": "半透明表面配靛蓝和天蓝色。"
+        },
+        "fairground": {
+          "name": "游乐场",
+          "detail": "App Fair 的亮蓝色与系统字体。"
+        },
+        "cyanotype": {
+          "name": "蓝晒",
+          "detail": "奶油色摩天轮、普鲁士蓝油墨和细密的制图线。"
+        },
+        "editorial": {
+          "name": "刊物",
+          "detail": "暖色纸张背景搭配衬线标题。"
+        },
+        "civic": {
+          "name": "公共",
+          "detail": "青绿色点缀和直角边框。"
+        },
+        "split": {
+          "name": "交错",
+          "detail": "居中的简介和交错排列的版块。"
+        },
+        "classic": {
+          "name": "经典",
+          "detail": "居中的标题与纵向排列的版块。"
+        },
+        "bold": {
+          "name": "醒目",
+          "detail": "大号标题和悬浮导航栏。"
+        },
+        "catalog": {
+          "name": "目录",
+          "detail": "一部显示应用目录的手机。"
+        },
+        "stacked": {
+          "name": "纵列",
+          "detail": "手机旁是一列标签。"
+        },
+        "duo": {
+          "name": "双机",
+          "detail": "两部交叠的手机。"
+        },
+        "emblem": {
+          "name": "徽标",
+          "detail": "四个标签围绕摩天轮。"
+        }
+      }
+    },
     "light": "浅色",
     "system": "跟随系统",
     "dark": "深色"

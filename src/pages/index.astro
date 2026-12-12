@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import PostCard from '../components/PostCard.astro';
 import { site } from '../lib/site';
@@ -22,6 +23,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
+        <Logo size={104} class="cyanotype-emblem" cyanotypeOnly />
         <p class="eyebrow">{t('home.title')}</p>
         <h1>{t('home.tagline')}</h1>
         <p class="lead">{t('site.mission')} {t('site.missionDetail')}</p>

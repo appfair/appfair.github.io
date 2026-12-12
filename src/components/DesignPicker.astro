@@ -1,41 +1,35 @@
 ---
-// DEVELOPMENT ONLY: the style / layout / theme picker in the bottom-right corner (BaseLayout includes it
-// when import.meta.env.DEV). Midnight + Split is the chosen default; the other options stay for comparison.
-// It sets <html data-style data-layout> (persisted as 'appfair-design') and reuses the theme
-// toggle's 'appfair-theme'. `?style=…&layout=…` in the URL wins and is remembered. Delete this
-// component, its include in BaseLayout, and `designOptions` in src/lib/site.ts once a design is chosen.
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { designOptions } from '../lib/site';
+import { useTranslations } from '../i18n';
+const { t } = useTranslations(Astro.currentLocale);
 ---
-<div class="dp" data-design-picker data-pagefind-ignore>
-  <button type="button" class="dp-btn" aria-expanded="false" aria-controls="dp-panel" title="Design picker (temporary)">
-    <Icon name="palette" /><span class="dp-label" data-dp-label>Design</span><Icon name="chevron-down" class="icon caret" />
+<div class="dp" data-design-picker data-pagefind-ignore data-copy-prompt={t('theme.picker.copy')} data-copied={t('theme.picker.copied')}>
+  <button type="button" class="dp-btn" aria-expanded="false" aria-controls="dp-panel" title={t('theme.picker.title')} aria-label={t('theme.picker.title')}>
+    <Icon name="palette" /><span class="dp-label" data-dp-label>{t('theme.picker.title')}</span><Icon name="chevron-down" class="icon caret" />
   </button>
   <div class="dp-panel" id="dp-panel" hidden>
-    <p class="dp-note">Development-only picker (not rendered in production builds). Midnight · Split · Catalog is the site default; the rest are kept for comparison. Choices are remembered in this browser and shareable with <code>?style=…&amp;layout=…&amp;visual=…</code>.</p>
-    <fieldset>
-      <legend>Style</legend>
-      {designOptions.styles.map((s) => (
-        <label><input type="radio" name="dp-style" value={s.id} /><span><b>{s.label}</b><small>{s.blurb}</small></span></label>
-      ))}
-    </fieldset>
-    <fieldset>
-      <legend>Graphic</legend>
-      {designOptions.visuals.map((v) => (
-        <label><input type="radio" name="dp-visual" value={v.id} /><span><b>{v.label}</b><small>{v.blurb}</small></span></label>
-      ))}
-    </fieldset>
-    <fieldset>
-      <legend>Layout</legend>
-      {designOptions.layouts.map((l) => (
-        <label><input type="radio" name="dp-layout" value={l.id} /><span><b>{l.label}</b><small>{l.blurb}</small></span></label>
-      ))}
-    </fieldset>
-    <div class="dp-theme"><span>Theme</span><ThemeToggle /></div>
+    <p class="dp-note">{t('theme.picker.note')}</p>
+    {([
+      ['style', designOptions.styles],
+      ['visual', designOptions.visuals],
+      ['layout', designOptions.layouts],
+    ] as const).map(([group, options]) => (
+      <fieldset>
+        <legend>{t(`theme.picker.${group}`)}</legend>
+        {options.map((id) => (
+          <label>
+            <input type="radio" name={`dp-${group}`} value={id} data-name={t(`theme.picker.options.${id}.name`)} />
+            <span><b>{t(`theme.picker.options.${id}.name`)}</b><small>{t(`theme.picker.options.${id}.detail`)}</small></span>
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <div class="dp-theme"><span>{t('nav.theme')}</span><ThemeToggle /></div>
     <div class="dp-actions">
-      <button type="button" class="btn btn-ghost btn-sm" data-dp-copy>Copy link to this combination</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-dp-next>Next combination →</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-dp-copy>{t('theme.picker.copy')}</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-dp-next>{t('theme.picker.next')}</button>
     </div>
   </div>
 </div>
@@ -51,13 +45,16 @@ import { designOptions } from '../lib/site';
     const styles = Array.from(picker.querySelectorAll<HTMLInputElement>('input[name="dp-style"]'));
     const layouts = Array.from(picker.querySelectorAll<HTMLInputElement>('input[name="dp-layout"]'));
     const visuals = Array.from(picker.querySelectorAll<HTMLInputElement>('input[name="dp-visual"]'));
-    const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     const reflect = () => {
       const st = root.dataset.style!, ly = root.dataset.layout!, vi = root.dataset.visual!;
       styles.forEach((i) => (i.checked = i.value === st));
       layouts.forEach((i) => (i.checked = i.value === ly));
       visuals.forEach((i) => (i.checked = i.value === vi));
-      label.textContent = `${cap(st)} · ${cap(ly)} · ${cap(vi)}`;
+      label.textContent = [styles, layouts, visuals].map((options) => options.find((i) => i.checked)?.dataset.name).join(' · ');
+      for (const link of document.querySelectorAll<HTMLLinkElement>('link[data-cyanotype-icon]')) {
+        const href = st === 'cyanotype' ? link.dataset.cyanotypeIcon! : link.dataset.standardIcon!;
+        if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+      }
     };
     const apply = (style: string, layout: string, visual: string = root.dataset.visual!) => {
       root.dataset.style = style; root.dataset.layout = layout; root.dataset.visual = visual;
@@ -78,11 +75,12 @@ import { designOptions } from '../lib/site';
       apply(styles[ns].value, layouts[nl].value);
     });
     picker.querySelector('[data-dp-copy]')?.addEventListener('click', async (e) => {
+      const copyButton = e.currentTarget as HTMLButtonElement;
       const u = new URL(location.href);
       u.searchParams.set('style', root.dataset.style!); u.searchParams.set('layout', root.dataset.layout!); u.searchParams.set('visual', root.dataset.visual!);
       const theme = (() => { try { return localStorage.getItem('appfair-theme') || 'system'; } catch { return 'system'; } })();
       u.searchParams.set('theme', theme);
-      try { await navigator.clipboard.writeText(u.toString()); (e.currentTarget as HTMLElement).textContent = 'Copied!'; } catch { prompt('Copy this link', u.toString()); }
+      try { await navigator.clipboard.writeText(u.toString()); copyButton.textContent = picker.dataset.copied!; } catch { prompt(picker.dataset.copyPrompt, u.toString()); }
     });
     reflect();
   }

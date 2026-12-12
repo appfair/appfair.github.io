@@ -100,6 +100,66 @@
     "developers": "Desenvolvedores"
   },
   "theme": {
+    "picker": {
+      "title": "Design",
+      "note": "Compare os designs neste dispositivo. O site normalmente usa o estilo Feira.",
+      "style": "Estilo",
+      "visual": "Ilustração",
+      "layout": "Layout",
+      "copy": "Copiar link desta combinação",
+      "copied": "Link copiado",
+      "next": "Próxima combinação",
+      "options": {
+        "midnight": {
+          "name": "Meia-noite",
+          "detail": "Índigo e azul-celeste sobre superfícies translúcidas."
+        },
+        "fairground": {
+          "name": "Feira",
+          "detail": "O azul vivo da App Fair com a fonte do sistema."
+        },
+        "cyanotype": {
+          "name": "Cianotipia",
+          "detail": "Uma roda em tom creme, tinta azul da Prússia e linhas finas de desenho técnico."
+        },
+        "editorial": {
+          "name": "Editorial",
+          "detail": "Títulos com serifa sobre papel de tom quente."
+        },
+        "civic": {
+          "name": "Cívico",
+          "detail": "Detalhes em azul-petróleo e cantos retos."
+        },
+        "split": {
+          "name": "Alternado",
+          "detail": "Introdução centralizada e seções alternadas."
+        },
+        "classic": {
+          "name": "Clássico",
+          "detail": "Títulos centralizados e seções empilhadas."
+        },
+        "bold": {
+          "name": "Marcante",
+          "detail": "Títulos grandes e uma barra de navegação flutuante."
+        },
+        "catalog": {
+          "name": "Catálogo",
+          "detail": "Um celular exibindo o catálogo."
+        },
+        "stacked": {
+          "name": "Coluna",
+          "detail": "Um celular ao lado de uma coluna de rótulos."
+        },
+        "duo": {
+          "name": "Dupla",
+          "detail": "Dois celulares sobrepostos."
+        },
+        "emblem": {
+          "name": "Emblema",
+          "detail": "A roda cercada por quatro rótulos."
+        }
+      }
+    },
     "light": "Claro",
     "system": "Sistema",
     "dark": "Escuro"

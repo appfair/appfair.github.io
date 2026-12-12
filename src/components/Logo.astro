@@ -1,7 +1,16 @@
 ---
-// The App Fair mark: the animated blue badge from public/assets/icons/appfair-icon.svg. An <img> keeps
-// the SVG's own SMIL animation (the rotating carriage) and caches across pages.
-interface Props { size?: number; class?: string }
-const { size = 28, class: cls = '' } = Astro.props;
+import { design, showDesignPicker } from '../lib/site';
+import { standardArtwork, cyanotypeArtwork } from '../lib/design-artwork';
+interface Props { size?: number; class?: string; cyanotypeOnly?: boolean }
+const { size = 28, class: cls, cyanotypeOnly = false } = Astro.props;
+const isCyanotype = design.style === 'cyanotype';
 ---
-<img src="/assets/icons/appfair-icon.svg" width={size} height={size} class={cls} alt="" aria-hidden="true" decoding="async" />
+{!cyanotypeOnly && (showDesignPicker || !isCyanotype) &&
+  <img data-logo="standard" src={standardArtwork.logo} width={size} height={size} class={cls} alt="" aria-hidden="true" decoding="async" />}
+{(showDesignPicker || isCyanotype) &&
+  <img data-logo="cyanotype" src={cyanotypeArtwork.logo} width={size} height={size} class={cls} alt="" aria-hidden="true" decoding="async" />}
+
+<style>
+  :global(html:not([data-style='cyanotype'])) img[data-logo='cyanotype'],
+  :global(html[data-style='cyanotype']) img[data-logo='standard'] { display: none; }
+</style>

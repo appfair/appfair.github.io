@@ -100,6 +100,66 @@
     "developers": "Développeurs"
   },
   "theme": {
+    "picker": {
+      "title": "Apparence",
+      "note": "Comparez les styles sur cet appareil. Le site utilise habituellement le style Fête foraine.",
+      "style": "Style",
+      "visual": "Illustration",
+      "layout": "Disposition",
+      "copy": "Copier le lien vers cette combinaison",
+      "copied": "Lien copié",
+      "next": "Combinaison suivante",
+      "options": {
+        "midnight": {
+          "name": "Minuit",
+          "detail": "Indigo et bleu ciel sur des surfaces translucides."
+        },
+        "fairground": {
+          "name": "Fête foraine",
+          "detail": "Le bleu vif de l’App Fair et la police du système."
+        },
+        "cyanotype": {
+          "name": "Cyanotype",
+          "detail": "Une roue crème, de l’encre bleu de Prusse et de fins traits de dessin."
+        },
+        "editorial": {
+          "name": "Éditorial",
+          "detail": "Des titres à empattements sur un papier aux tons chauds."
+        },
+        "civic": {
+          "name": "Civique",
+          "detail": "Des touches de bleu-vert et des angles droits."
+        },
+        "split": {
+          "name": "Alternée",
+          "detail": "Une introduction centrée et des sections alternées."
+        },
+        "classic": {
+          "name": "Classique",
+          "detail": "Des titres centrés et des sections superposées."
+        },
+        "bold": {
+          "name": "Audacieuse",
+          "detail": "De grands titres et une barre de navigation flottante."
+        },
+        "catalog": {
+          "name": "Catalogue",
+          "detail": "Un téléphone affichant le catalogue."
+        },
+        "stacked": {
+          "name": "Colonne",
+          "detail": "Un téléphone à côté d’une colonne de légendes."
+        },
+        "duo": {
+          "name": "Duo",
+          "detail": "Deux téléphones qui se chevauchent."
+        },
+        "emblem": {
+          "name": "Emblème",
+          "detail": "La roue entourée de quatre légendes."
+        }
+      }
+    },
     "light": "Clair",
     "system": "Système",
     "dark": "Sombre"
