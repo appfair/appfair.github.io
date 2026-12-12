@@ -75,12 +75,21 @@ The Cyanotype style also places the animated wheel above the homepage title. The
 build uses the configured design. To include the picker in a local static build, run
 `APPFAIR_DESIGN_PICKER=1 npm run build`, then `npm run preview`.
 
-The Cyanotype artwork and design-picker translations are © The App Fair Project.
-SPDX-License-Identifier: CC-BY-SA-4.0.
-
-To retire the alternatives: delete `src/components/DesignPicker.astro`, its `showDesignPicker` includes in
+To retire the alternatives, delete `src/components/DesignPicker.astro`, its `showDesignPicker` includes in
 `BaseLayout.astro`, `designOptions` in `src/lib/site.ts`, the non-default variants in `HeroVisual.astro`,
 and the unused blocks in `themes.css` and `layouts.css`.
+
+## Wheel artwork
+
+`public/assets/icons/appfair-icon.svg` is the source for all five styles. Its standalone colors
+match Fairground. The layout embeds it once and each logo references the same wheel. The CSS
+variables in `src/styles/themes.css` follow the active accent, with a fixed palette for Cyanotype.
+
+Run `npm run icons` after changing the artwork or Cyanotype colors. This renders the static
+`public/appfair-icon.png`, `src/assets/favicon.png`, `src/assets/appfair-icon.png` for social cards,
+and `src/assets/cyanotype-icon.svg` and `.png` for the Cyanotype browser icons.
+The SVGs, derived PNGs and design-picker translations are © The App Fair Project.
+SPDX-License-Identifier: CC-BY-SA-4.0.
 
 ## Search
 

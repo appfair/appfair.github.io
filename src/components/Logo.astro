@@ -1,16 +1,14 @@
 ---
 import { design, showDesignPicker } from '../lib/site';
-import { standardArtwork, cyanotypeArtwork } from '../lib/design-artwork';
 interface Props { size?: number; class?: string; cyanotypeOnly?: boolean }
 const { size = 28, class: cls, cyanotypeOnly = false } = Astro.props;
-const isCyanotype = design.style === 'cyanotype';
 ---
-{!cyanotypeOnly && (showDesignPicker || !isCyanotype) &&
-  <img data-logo="standard" src={standardArtwork.logo} width={size} height={size} class={cls} alt="" aria-hidden="true" decoding="async" />}
-{(showDesignPicker || isCyanotype) &&
-  <img data-logo="cyanotype" src={cyanotypeArtwork.logo} width={size} height={size} class={cls} alt="" aria-hidden="true" decoding="async" />}
+{(!cyanotypeOnly || showDesignPicker || design.style === 'cyanotype') &&
+  <svg data-logo viewBox="0 0 360 360" width={size} height={size} class={cls} aria-hidden="true">
+    <use href="#appfair-wheel" />
+  </svg>}
 
 <style>
-  :global(html:not([data-style='cyanotype'])) img[data-logo='cyanotype'],
-  :global(html[data-style='cyanotype']) img[data-logo='standard'] { display: none; }
+  svg { display: block; max-width: 100%; }
+  :global(html:not([data-style='cyanotype'])) .cyanotype-emblem { display: none; }
 </style>

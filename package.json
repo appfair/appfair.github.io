@@ -12,6 +12,7 @@
     "start": "astro dev",
     "build": "astro build && pagefind --site dist --force-language en",
     "preview": "astro preview",
+    "icons": "node scripts/generate-icons.mjs",
     "astro": "astro",
     "test": "node --test tests/*.test.mjs"
   },

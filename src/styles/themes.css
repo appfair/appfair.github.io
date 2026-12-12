@@ -18,6 +18,10 @@
   --hover: rgba(255, 255, 255, 0.05);
   --hover-strong: rgba(255, 255, 255, 0.09);
   --nav-h: 64px;
+  --wheel-tint: var(--accent);
+  --wheel-ink: #ffffff;
+  --wheel-edge: color-mix(in srgb, var(--wheel-tint), var(--wheel-ink));
+  --wheel-line: color-mix(in srgb, var(--wheel-tint) 80%, var(--wheel-ink));
 }
 :root[data-theme='light'] {
   --shadow: 0 18px 46px -22px rgba(20, 33, 66, 0.22);
@@ -249,6 +253,10 @@
 
 /* Cyanotype — the cream wheel and Prussian-blue ground of the photographic print. */
 :root[data-style='cyanotype'] {
+  --wheel-tint: #154a76;
+  --wheel-ink: #d6e5d9;
+  --wheel-edge: #7ba9bc;
+  --wheel-line: #376e93;
   --bg: #102d46; --bg-2: #0d263d;
   --surface: #153953; --surface-2: #1c4864;
   --border: #56788c; --border-soft: #32576d;

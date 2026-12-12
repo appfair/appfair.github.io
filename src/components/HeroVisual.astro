@@ -134,7 +134,7 @@ const [freeBefore, freeAfter = ''] = t('home.visual.popups.free.text').split('{f
   }
   .phone::before { content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 999px; background: var(--bg); }
   .phone-top { display: flex; align-items: center; gap: 10px; margin: 30px 4px 14px; }
-  .phone-top :global(img) { border-radius: 6px; }
+  .phone-top :global([data-logo]) { border-radius: 6px; }
   .dot { width: 22px; height: 22px; border-radius: 999px; margin-left: auto; background: linear-gradient(135deg, var(--tone-blue), var(--tone-purple)); opacity: 0.8; }
   .phone-search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 10px; background: var(--hover-strong); margin: 0 2px 14px; color: var(--faint); }
   .phone-search :global(.icon) { width: 14px; height: 14px; }

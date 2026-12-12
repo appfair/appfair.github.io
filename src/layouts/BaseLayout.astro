@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import DesignPicker from '../components/DesignPicker.astro';
+import wheel from '../../public/assets/icons/appfair-icon.svg?raw';
 import { site, design, designOptions, showDesignPicker } from '../lib/site';
 import { standardArtwork, cyanotypeArtwork } from '../lib/design-artwork';
 import { getPageRoutes } from '../lib/page-routes';
@@ -102,7 +103,7 @@ const pageRoutes = [...await getPageRoutes()];
       '@type': 'Organization',
       name: 'The App Fair Project',
       url: site.url,
-      logo: new URL(artwork.logo, site.url).href,
+      logo: new URL(artwork.icon, site.url).href,
       email: site.email,
       sameAs: site.social.filter((s) => s.me).map((s) => s.href),
     })} />
@@ -111,6 +112,10 @@ const pageRoutes = [...await getPageRoutes()];
   </head>
   <body data-page-locale={locale} data-site-url={site.url} data-page-routes={JSON.stringify(pageRoutes)}>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    {/* Share one inline wheel so WebKit can animate the artwork on the page's timeline. */}
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs set:html={wheel} />
+    </svg>
     <Nav active={active} />
     {showDesignPicker && <DesignPicker />}
     <main id="main" data-pagefind-body={searchable ? '' : undefined} data-pagefind-ignore={searchable ? undefined : ''}>
